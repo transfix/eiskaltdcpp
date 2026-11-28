@@ -1,7 +1,7 @@
 schema_version: 1
 recipe:
   name: eiskaltdcpp
-  upstream_version: "2.6.2"
+  upstream_version: "2.6.3"
   cvc_revision: 1
   maintainer: "cy-pca"
   maintainer_url: "https://github.com/transfix/eiskaltdcpp"
@@ -12,22 +12,24 @@ recipe:
   license: GPL-3.0-or-later
   tags: [networking, p2p, direct-connect, daemon, libraries]
   description: >-
-    EiskaltDC++ 2.6.2 from the transfix fork, a Direct Connect (NMDC and ADC) client: the
+    EiskaltDC++ 2.6.3 from the transfix fork, a Direct Connect (NMDC and ADC) client: the
     headless eiskaltdcpp-daemon, controlled over JSON-RPC, and the libeiskaltdcpp core library
     with its development headers (what the eiskaltdcpp-py bindings build against). Built from
     source with Lua scripting, DHT, UPnP (miniupnpc), PCRE2, IDN2 and the fork's NMDCpb
     (protobuf) extension. No GUI. Linux.
 
 # Upstream source: this repository (transfix/eiskaltdcpp, a fork of eiskaltdcpp/eiskaltdcpp), tag
-# v2.6.2 (d8d5fe9, 2026-11-17): v2.6.0 plus the daemon stop fix (#6) and the build fixes (#8, #9;
-# CryptoManager builds against OpenSSL 4). A recipe cannot pin the commit it is committed in,
+# v2.6.3 (9e1dec4, 2026-11-28): v2.6.0 plus the daemon stop fix (#6), the build fixes (#8, #9,
+# #10: CryptoManager builds against OpenSSL 4 and 1.1.1), and the core's relocatable data paths
+# on Linux (#12: the catalogues, GeoIP file and Lua scripts are found under the prefix the
+# executable runs from). A recipe cannot pin the commit it is committed in,
 # so it pins the tag's commit and moves with each release. The fork's other branches (wip/*,
 # nmdcpb-*, qt6-migration, fix/clean-shutdown) are work in progress or merged, and are not
 # packaged.
 source:
   type: tarball
-  url: https://github.com/transfix/eiskaltdcpp/archive/d8d5fe95b527a0dbdd22bb9441c1cfd7428e615c.tar.gz
-  sha256: "fb9053012a32354dcc4bf3c343507e7a3e8439112ba7ff16cab8441ec8d04d9f"
+  url: https://github.com/transfix/eiskaltdcpp/archive/9e1dec453bc70df0e602d17cec4dac74b502ba5c.tar.gz
+  sha256: "84ec144c30a1430b154ece96dd4626f0e2e6a5737a50ff79ce050ab2811bb7a0"
   strip_components: 1
 
 patches: []
@@ -86,12 +88,13 @@ notes:
       include/eiskaltdcpp (for proto/nmdcpb.pb.h) and include (protobuf, abseil) on its include
       path, or it will read the wrong offsets. share/eiskaltdcpp/build-flags.txt records them;
       eiskaltdcpp-py's recipe reads it.
-  - title: "Data directory is compiled in"
+  - title: "Data paths"
     description: >-
-      The core looks for its data directory (bundled Lua scripts, a GeoIP CSV) at a path fixed at
-      build time, which points into the build machine once the bundle is installed elsewhere.
-      The daemon runs without it, and this build installs neither (the example scripts install
-      with the GUI only). Making that path relative to the library is a change for the fork.
+      The core's data paths (bundled Lua scripts, a GeoIP CSV, the catalogues) are fixed at
+      build time; since v2.6.3 (#12), when one is missing the core looks for it under the prefix
+      the running executable is in, so the daemon finds share/locale in any install prefix. A
+      program embedding the library from elsewhere (Python, for eiskaltdcpp-py) still gets the
+      compiled-in path. This build installs no Lua scripts or GeoIP file.
   - title: "No GUI"
     description: >-
       The fork's Qt 6 desktop client is the separate eiskaltdcpp-qt recipe (recipes/
