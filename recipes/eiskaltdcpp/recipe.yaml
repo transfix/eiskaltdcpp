@@ -1,7 +1,7 @@
 schema_version: 1
 recipe:
   name: eiskaltdcpp
-  upstream_version: "2.6.3"
+  upstream_version: "2.6.4"
   cvc_revision: 1
   maintainer: "cy-pca"
   maintainer_url: "https://github.com/transfix/eiskaltdcpp"
@@ -12,14 +12,15 @@ recipe:
   license: GPL-3.0-or-later
   tags: [networking, p2p, direct-connect, daemon, libraries]
   description: >-
-    EiskaltDC++ 2.6.3 from the transfix fork, a Direct Connect (NMDC and ADC) client: the
+    EiskaltDC++ 2.6.4 from the transfix fork, a Direct Connect (NMDC and ADC) client: the
     headless eiskaltdcpp-daemon, controlled over JSON-RPC, and the libeiskaltdcpp core library
     with its development headers (what the eiskaltdcpp-py bindings build against). Built from
     source with Lua scripting, DHT, UPnP (miniupnpc), PCRE2, IDN2 and the fork's NMDCpb
     (protobuf) extension. No GUI. Linux.
 
 # Upstream source: this repository (transfix/eiskaltdcpp, a fork of eiskaltdcpp/eiskaltdcpp), tag
-# v2.6.3 (9e1dec4, 2026-11-28): v2.6.0 plus the daemon stop fix (#6), the build fixes (#8, #9,
+# v2.6.4 (eab7c16, 2026-11-30; v2.6.3 plus the core SDK archives' ABI files, #17, with no
+# library change): v2.6.0 plus the daemon stop fix (#6), the build fixes (#8, #9,
 # #10: CryptoManager builds against OpenSSL 4 and 1.1.1), and the core's relocatable data paths
 # on Linux (#12: the catalogues, GeoIP file and Lua scripts are found under the prefix the
 # executable runs from). A recipe cannot pin the commit it is committed in,
@@ -28,8 +29,8 @@ recipe:
 # packaged.
 source:
   type: tarball
-  url: https://github.com/transfix/eiskaltdcpp/archive/9e1dec453bc70df0e602d17cec4dac74b502ba5c.tar.gz
-  sha256: "84ec144c30a1430b154ece96dd4626f0e2e6a5737a50ff79ce050ab2811bb7a0"
+  url: https://github.com/transfix/eiskaltdcpp/archive/eab7c16cc0c041bd4105afe711a2af11fc4c32c2.tar.gz
+  sha256: "4eaea1c2877f5d867f184269bb4c2bbdaf145c3c8fa0c8f0a8771043ec984400"
   strip_components: 1
 
 patches: []
