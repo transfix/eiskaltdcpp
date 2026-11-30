@@ -1,7 +1,7 @@
 schema_version: 1
 recipe:
   name: eiskaltdcpp-qt
-  upstream_version: "2.6.3"
+  upstream_version: "2.6.4"
   cvc_revision: 1
   maintainer: "cy-pca"
   maintainer_url: "https://github.com/transfix/eiskaltdcpp"
@@ -12,7 +12,7 @@ recipe:
   license: GPL-3.0-or-later
   tags: [networking, p2p, direct-connect, desktop, gui]
   description: >-
-    EiskaltDC++ 2.6.3 Qt, the desktop client of the transfix fork of EiskaltDC++, a Direct
+    EiskaltDC++ 2.6.4 Qt, the desktop client of the transfix fork of EiskaltDC++, a Direct
     Connect (NMDC and ADC) client, built against cvcpkg's Qt 6 with the core library linked in:
     bin/eiskaltdcpp-qt (Linux; on macOS it starts EiskaltDC++.app) or bin\EiskaltDC++.exe
     (Windows). Lua scripting, DHT, UPnP (miniupnpc), PCRE2, IDN2 and the fork's NMDCpb
@@ -20,14 +20,15 @@ recipe:
     the core's message catalogues. Linux x86_64, Windows x86_64, macOS arm64.
 
 # Upstream source: this repository (transfix/eiskaltdcpp, a fork of eiskaltdcpp/eiskaltdcpp), tag
-# v2.6.3 (9e1dec4, 2026-11-28): v2.6.2 plus the Qt client's relocatable data paths, --quit, the
+# v2.6.4 (eab7c16, 2026-11-30): v2.6.3 plus the core SDK archives' ABI files (#17, no library
+# change); v2.6.3 is v2.6.2 plus the Qt client's relocatable data paths, --quit, the
 # -h/-V lock fix and STATIC_CORE (#12), and the CryptoManager build against OpenSSL 1.1.1 (#10).
 # A recipe cannot pin the commit it is committed in, so it pins the tag's commit and moves with
 # each release.
 source:
   type: tarball
-  url: https://github.com/transfix/eiskaltdcpp/archive/9e1dec453bc70df0e602d17cec4dac74b502ba5c.tar.gz
-  sha256: "84ec144c30a1430b154ece96dd4626f0e2e6a5737a50ff79ce050ab2811bb7a0"
+  url: https://github.com/transfix/eiskaltdcpp/archive/eab7c16cc0c041bd4105afe711a2af11fc4c32c2.tar.gz
+  sha256: "4eaea1c2877f5d867f184269bb4c2bbdaf145c3c8fa0c8f0a8771043ec984400"
   strip_components: 1
 
 patches: []
@@ -55,7 +56,7 @@ depends:
     - { name: proxy-libintl, platforms: [windows] }
     - { name: iconv, platforms: [macos, windows] }
     # The core's message catalogues (share/locale), which this package leaves out on Linux so
-    # that the two can share a prefix. Any 2.6 from 2.6.2 on: v2.6.3 changed no core message.
+    # that the two can share a prefix. Any 2.6 from 2.6.2 on: v2.6.3 and v2.6.4 changed no core message.
     - name: eiskaltdcpp
       version: "^2.6.2"
       platforms: [linux]
@@ -133,7 +134,7 @@ notes:
   - title: "Smoke test"
     description: >-
       test.sh, on Qt's offscreen platform with a config directory and single-instance key of its
-      own: -V reports 2.6.3; the GUI starts, loads its icons and resources, and exits 0 with the
+      own: -V reports 2.6.4; the GUI starts, loads its icons and resources, and exits 0 with the
       core shut down and its settings saved when a second instance sends --quit; started with
       --quit it exits 0 at once. On Linux it runs again from a copy of bin/ and share/ in another
       directory, with the staged data hidden. On Windows it runs from a copy in local mode, so

@@ -89,7 +89,7 @@ esac
 [[ -e "${CVC_INSTALL_DIR}/$data" ]] || { echo "missing $data"; exit 1; }
 
 version="$("$root/$exe" -V 2>/dev/null </dev/null | tr -d '\r' | tail -1)"
-[[ "$version" == 2.6.3* ]] || { echo "eiskaltdcpp-qt -V: '$version'"; exit 1; }
+[[ "$version" == 2.6.4* ]] || { echo "eiskaltdcpp-qt -V: '$version'"; exit 1; }
 echo "eiskaltdcpp-qt -V: $version"
 
 # Wait for the process to exit; it must exit 0, and have shut the core down. Its stdout is a
